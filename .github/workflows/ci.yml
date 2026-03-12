@@ -32,3 +32,12 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t calculator-app .
+
+      - name: Create artifact
+        run: zip -r build-package.zip .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-package
+          path: build-package.zip
